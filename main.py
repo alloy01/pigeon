@@ -28,4 +28,4 @@ for i in range(1, 100):
 
 
 df = pd.DataFrame(data_dict)
-print(df)
+df.to_json("news.json")

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<head>
+    <title>Pigeon</title>
+    <style>
+        #mainTable {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            row-gap: 8px;
+        }
+    </style>
+</head>
+<body>
+    <h1>
+        Pigeon
+    </h1>
+    <div id="main">
+        <table id="mainTable">
+            <tr>
+                <th>Headlines</th>
+            </tr>
+        </table>
+    </div>
+    <script>
+        const mainDiv = document.getElementById("main");
+        const mainTable = document.getElementById("mainTable");
+
+        function createFromHTML(htmlString) {
+            const template = document.createElement('template');
+            template.innerHTML = htmlString.trim();
+            return template.content.firstElementChild;
+        }
+
+        async function loadData() {
+            try {
+                const response = await fetch("./news.json");
+                const jsObj = await response.json();
+                console.log(jsObj);
+                return jsObj;
+            }
+            catch (err) {
+                console.error(err)
+            }
+        }
+
+        async function mapData () {
+            const newsData = await loadData();
+            for (i = 0; i <= 100; i++) {
+                const tableRow = createFromHTML(`<tr><td><a href=${newsData.link[i]}>${newsData.headline[i]}</a></td></tr>`)
+                mainTable.appendChild(tableRow);
+            }
+        }
+
+        mapData();
+    </script>
+</body>
